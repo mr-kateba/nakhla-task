@@ -1,0 +1,19 @@
+{
+  "productName": "Nakhla Task",
+  "version": "1.0.0",
+  "identifier": "dev.nakhla.taskmanager",
+  "publisher": "Nakhla Studio",
+  "copyright": "© 2026 Nakhla Studio. Based on Argus, © 2026 Argus contributors",
+  "homepage": "https://mr-kateba.github.io",
+  "window": {
+    "width": 1000,
+    "height": 680,
+    "minWidth": 640,
+    "minHeight": 480
+  },
+  "updater": {
+    "pubkey": "",
+    "pqPubkeys": [],
+    "pqRequired": false
+  }
+}

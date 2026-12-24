@@ -1,0 +1,87 @@
+{
+  "languages": [
+    {
+      "locale": "en-US",
+      "name": "English",
+      "title": "Changelog"
+    },
+    {
+      "locale": "ar-SA",
+      "name": "العربية",
+      "title": "سجل التغييرات"
+    }
+  ],
+  "sections": {
+    "breaking": {
+      "en-US": [
+        "Breaking changes"
+      ],
+      "ar-SA": [
+        "تغييرات غير متوافقة"
+      ]
+    },
+    "feature": {
+      "en-US": [
+        "Features",
+        "New features"
+      ],
+      "ar-SA": [
+        "ميزات جديدة"
+      ]
+    },
+    "fix": {
+      "en-US": [
+        "Fixes",
+        "Bug fixes"
+      ],
+      "ar-SA": [
+        "إصلاحات"
+      ]
+    },
+    "performance": {
+      "en-US": [
+        "Performance"
+      ],
+      "ar-SA": [
+        "الأداء"
+      ]
+    },
+    "upgrade": {
+      "en-US": [
+        "Upgrading",
+        "Upgrade notes"
+      ],
+      "ar-SA": [
+        "ملاحظات التحديث"
+      ]
+    },
+    "known": {
+      "en-US": [
+        "Known limitations",
+        "Known issues"
+      ],
+      "ar-SA": [
+        "قيود معروفة",
+        "مشكلات معروفة"
+      ]
+    },
+    "revert": {
+      "en-US": [
+        "Reverts"
+      ],
+      "ar-SA": [
+        "التراجعات"
+      ]
+    },
+    "other": {
+      "en-US": [
+        "Other",
+        "Included changes"
+      ],
+      "ar-SA": [
+        "أخرى",
+        "تغييرات مضمّنة"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+name: Installer check
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        default: v1.0.0
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download, verify, install, start and uninstall
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download '${{ inputs.tag }}' -R '${{ github.repository }}' -D files
+          Set-Location files
+          foreach ($line in Get-Content SHA256SUMS.txt) {
+            $hash, $name = $line -split '\s+', 2
+            if ((Get-FileHash $name).Hash -ne $hash) { throw "checksum differs: $name" }
+          }
+          $setup = (Get-ChildItem *-setup.exe).FullName
+          $p = Start-Process $setup -ArgumentList '/S' -PassThru -Wait
+          "setup exit code $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+          $keys = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          $entry = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'Nakhla Task*'
+          $entry | Format-List DisplayName, DisplayVersion, Publisher, InstallLocation, UninstallString
+          if (-not $entry) { throw 'no uninstall entry' }
+          $folder = $entry.InstallLocation.Trim('"')
+          $exe = Join-Path $folder 'nakhla-task.exe'
+          (Get-Item $exe).VersionInfo | Format-List ProductName, FileDescription, ProductVersion, CompanyName
+          $app = Start-Process $exe -PassThru
+          Start-Sleep 20
+          if ($app.HasExited) { "exited with $($app.ExitCode)" }
+          if (-not (Get-Process nakhla-task -ErrorAction SilentlyContinue)) { throw 'the program does not stay running' }
+          Get-Process nakhla-task | Format-Table Id, MainWindowTitle, WorkingSet64
+          Get-Process nakhla-task | Stop-Process -Force
+          Start-Sleep 2
+          $un = Get-ChildItem $folder -Filter 'unins*.exe' | Select-Object -First 1
+          Start-Process $un.FullName -ArgumentList '/S' -Wait
+          Start-Sleep 8
+          if (Test-Path $exe) { throw 'the program file is left after uninstalling' }
+          'installed, started and uninstalled'
